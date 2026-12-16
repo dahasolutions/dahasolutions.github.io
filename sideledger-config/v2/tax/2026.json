@@ -1,9 +1,40 @@
 {
   "schemaVersion": 2,
   "year": 2026,
-  "configVersion": 5,
-  "updatedAt": "2026-10-18T00:00:00Z",
+  "configVersion": 9,
+  "updatedAt": "2026-12-15T00:00:00Z",
+  "estimatedTaxThresholdCents": 100000,
+  "schedule1A": {
+    "firstYear": 2025,
+    "lastYear": 2028,
+    "tipsCapCents": 2500000,
+    "overtimeCapCents": {
+      "single": 1250000,
+      "mfj": 2500000,
+      "hoh": 1250000,
+      "mfs": 0
+    },
+    "workerPhaseoutThresholdCents": {
+      "single": 15000000,
+      "mfj": 30000000,
+      "hoh": 15000000,
+      "mfs": 0
+    },
+    "workerPhaseoutStepCents": 100000,
+    "workerPhaseoutReductionCents": 10000,
+    "seniorAge": 65,
+    "seniorCapPerPersonCents": 600000,
+    "seniorPhaseoutThresholdCents": {
+      "single": 7500000,
+      "mfj": 15000000,
+      "hoh": 7500000,
+      "mfs": 0
+    },
+    "seniorPhaseoutRate": 0.06
+  },
   "sources": {
+    "schedule1A": "IRS Schedule 1-A (Form 1040), Parts I–III and V — https://www.irs.gov/pub/irs-prior/f1040s1a--2026.pdf",
+    "estimatedTaxThreshold": "IRS Form 1040-ES, Who Must Make Estimated Tax Payments — https://www.irs.gov/pub/irs-pdf/f1040es.pdf",
     "mileage": "IRS Notice 2026-10 (Jan 1 – Jun 30); IRS Announcement 2026-11 (Jul 1 – Dec 31)",
     "wageBase": "SSA 2026 cost-of-living adjustment fact sheet — $184,500",
     "seMinimumEarnings": "IRC §1402(b)(2); Schedule SE line 4c — $400",
@@ -16,7 +47,41 @@
     "safeHarbor": "IRC §6654(d)",
     "filingStatuses": "IRC §1(j) — MFS brackets are half the joint amounts; §1401(b)(2) sets the MFS Additional Medicare threshold at $125,000",
     "stateTax": "Tax Foundation, \"State Individual Income Tax Rates and Brackets, 2026\" (rates as of February 11, 2026)",
-    "businessMeals": "IRC §274(n); IRS Income & Expenses FAQ — ordinary unreimbursed business meals generally limited to 50%"
+    "businessMeals": "IRC §274(n); IRS Income & Expenses FAQ — ordinary unreimbursed business meals generally limited to 50%",
+    "stateTax.AZ": "https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm | https://www.azjlbc.gov/revenues/26taxbk.pdf#page=22",
+    "stateTax.CA": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf | https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html | https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+    "stateTax.DC": "https://code.dccouncil.gov/us/dc/council/laws/26-189 | https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes",
+    "stateTax.GA": "https://dor.georgia.gov/taxes/important-tax-updates | https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download",
+    "stateTax.HI": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf",
+    "stateTax.MA": "https://www.mass.gov/info-details/massachusetts-4-surtax-on-taxable-income | https://www.mass.gov/info-details/personal-income-tax-exemptions",
+    "stateTax.ME": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf | https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf#page=1 | https://legislature.maine.gov/statutes/36/title36sec5124-C.html | https://legislature.maine.gov/statutes/36/title36sec5126-A.html",
+    "stateTax.MN": "https://mn.gov/mmb-stat/debt-management/bonding/official-statements/2026/Official%20Statement%202026.pdf#page=59 | https://www.house.mn.gov/hrd/pubs/ss/ssmnamt.pdf#page=2 | https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_0.pdf#page=14",
+    "stateTax.MT": "https://revenue.mt.gov/news/recent-news/HB-337 | https://revenue.mt.gov/montana-tax-simplification-resource-hub | https://www.irs.gov/irb/2025-45_IRB",
+    "stateTax.ND": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf#page=2 | https://ndlegis.gov/cencode/t57c38.pdf | https://www.irs.gov/irb/2025-45_IRB | https://www.tax.nd.gov/income-tax",
+    "stateTax.NJ": "https://nj.gov/www.nj.gov/treasury/taxation/pdf/current/1040i.pdf#page=65",
+    "stateTax.NY": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf#page=10 | https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf#page=2 | https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf#page=3 | https://www.nysenate.gov/legislation/laws/TAX/601",
+    "stateTax.SC": "https://www.dor.sc.gov/news/information-about-h-4216 | https://www.dor.sc.gov/sites/dor/files/policies/IL26-23.pdf#page=9 | https://www.scstatehouse.gov/sess126_2025-2026/bills/4216.htm",
+    "stateTax.UT": "https://le.utah.gov/xcode/title59/chapter10/C59-10-S104_2026050620260506.pdf | https://le.utah.gov/interim/2026/pdf/00003360.pdf#page=2",
+    "stateTax.VT": "https://tax.vermont.gov/sites/tax/files/documents/IN-114-Instr-2026.pdf#page=2 | https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf#page=133 | https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf#page=134",
+    "stateTax.WV": "https://code.wvlegislature.gov/11-21-4J/",
+    "stateTax.AL": "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf#page=9 | https://alison.legislature.state.al.us/code-of-alabama?section=40-18-15 | https://alison.legislature.state.al.us/constitution?section=211.01",
+    "stateTax.AR": "https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf#page=2 | https://www.arkleg.state.ar.us/Home/FTPDocument?path=/ACTS/2026S1/Public/ACT2.pdf",
+    "stateTax.CO": "https://tax.colorado.gov/individual-income-tax-guide",
+    "stateTax.CT": "https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf?hash=4D350AF90425A28B04F1F7A1694F9D4B&rev=67a1aab5b38b4c9ca2732157970af963#page=3 | https://www.cga.ct.gov/2025/pub/chap_229.htm#sec_12-700",
+    "stateTax.DE": "https://revenue.delaware.gov/software-developer/tax-rate-changes/ | https://dorweb.revenue.delaware.gov/docs/200ES.pdf#page=2 | https://www.wilmingtonde.gov/residents/earned-income-tax-and-net-profits-tax",
+    "stateTax.IA": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/ia-1040-schedule-1",
+    "stateTax.ID": "https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf",
+    "stateTax.IN": "https://www.in.gov/dor/about/news-publications/our-team/tax-types",
+    "stateTax.KY": "https://louisvilleky.gov/sites/default/files/2026-01/Louisville%20Metro%20Revenue%20Commission%20Regulations%20%282026%29.1.pdf#page=11",
+    "stateTax.MD": "https://mgaleg.maryland.gov/mgawebsite/laws/StatuteText?article=gtg&section=10-211 | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-217 | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&enactments=false&section=10-105 | https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf#page=1",
+    "stateTax.MI": "https://www.michigan.gov/taxes/questions/iit/accordion/general/what-cities-impose-an-income-tax",
+    "stateTax.MO": "https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=16 | https://www.kcmo.gov/city-hall/departments/finance/earnings-tax | https://www.stlouis-mo.gov/government/departments/comptroller/initiatives/us-cities-that-levy-earnings-taxes.cfm",
+    "stateTax.MS": "https://www.dor.ms.gov/general-information | https://www.dor.ms.gov/individual/individual-income-tax-forms",
+    "stateTax.OH": "https://tax.ohio.gov/individual/who-must-file/whats-new | https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf#page=20 | https://codes.ohio.gov/ohio-revised-code/section-5747.02 | https://codes.ohio.gov/ohio-revised-code/section-5747.025 | https://tax.ohio.gov/individual/file-now/business-income-deduction-information | https://tax.ohio.gov/individual/file-now/school-district-income-tax-page",
+    "stateTax.OR": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf#page=4",
+    "stateTax.PA": "https://dced.pa.gov/local-government/local-income-tax-information/act32-faq/",
+    "stateTax.RI": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20Tax%20Rate%20and%20Worksheets_d.pdf#page=1 | https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/ADV_2026_24_Inflation_Adjustments.pdf",
+    "stateTax.WI": "https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf#page=2 | https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx | https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf#page=35"
   },
   "mileageRates": [
     {
@@ -224,7 +289,7 @@
   },
   "stateTax": {
     "source": "Tax Foundation, \"State Individual Income Tax Rates and Brackets, 2026\" (rates as of February 11, 2026)",
-    "method": "Taxable income is federal AGI less the state standard deduction and any personal exemption the state gives as a deduction. Head of household and married filing separately use the single schedule; local income taxes, credits and state-specific adjustments are not modelled.",
+    "method": "The estimate applies state brackets to federal AGI after modeled state deductions and exemptions. Some allowances decrease as AGI rises. Missing filing-status amounts or brackets use single. Local taxes, credits and some state adjustments are excluded.",
     "states": {
       "AL": {
         "name": "Alabama",
@@ -260,13 +325,17 @@
           ]
         },
         "standardDeductionCents": {
-          "single": 300000,
-          "mfj": 850000
+          "single": 250000,
+          "mfj": 500000,
+          "hoh": 250000,
+          "mfs": 250000
         },
         "personalExemptionCents": {
           "single": 150000,
-          "mfj": 300000
-        }
+          "mfj": 300000,
+          "hoh": 300000
+        },
+        "simplifiedNote": "Alabama's federal tax deduction and lower-income deduction tiers aren't included."
       },
       "AK": {
         "name": "Alaska",
@@ -291,8 +360,9 @@
           ]
         },
         "standardDeductionCents": {
-          "single": 835000,
-          "mfj": 1670000
+          "single": 1610000,
+          "mfj": 3220000,
+          "hoh": 2415000
         }
       },
       "AR": {
@@ -302,28 +372,855 @@
           "single": [
             {
               "overCents": 0,
+              "rate": 0
+            },
+            {
+              "baseCents": 0,
+              "overCents": 559999,
               "rate": 0.02
             },
             {
-              "overCents": 460000,
-              "rate": 0.039
+              "baseCents": 11100,
+              "overCents": 1119999,
+              "rate": 0.03
+            },
+            {
+              "baseCents": 25500,
+              "overCents": 1599999,
+              "rate": 0.034
+            },
+            {
+              "baseCents": 60800,
+              "overCents": 2639999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 74100,
+              "overCents": 2999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 111100,
+              "overCents": 3999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 148100,
+              "overCents": 4999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 185100,
+              "overCents": 5999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 222100,
+              "overCents": 6999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 259100,
+              "overCents": 8000099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 313600,
+              "overCents": 9470099,
+              "rate": 0
+            },
+            {
+              "baseCents": 315000,
+              "overCents": 9480099,
+              "rate": 0
+            },
+            {
+              "baseCents": 316300,
+              "overCents": 9490099,
+              "rate": 0
+            },
+            {
+              "baseCents": 317700,
+              "overCents": 9500099,
+              "rate": 0
+            },
+            {
+              "baseCents": 319100,
+              "overCents": 9510099,
+              "rate": 0
+            },
+            {
+              "baseCents": 320400,
+              "overCents": 9520099,
+              "rate": 0
+            },
+            {
+              "baseCents": 321800,
+              "overCents": 9530099,
+              "rate": 0
+            },
+            {
+              "baseCents": 323200,
+              "overCents": 9540099,
+              "rate": 0
+            },
+            {
+              "baseCents": 324500,
+              "overCents": 9550099,
+              "rate": 0
+            },
+            {
+              "baseCents": 325900,
+              "overCents": 9560099,
+              "rate": 0
+            },
+            {
+              "baseCents": 327300,
+              "overCents": 9570099,
+              "rate": 0
+            },
+            {
+              "baseCents": 328700,
+              "overCents": 9580099,
+              "rate": 0
+            },
+            {
+              "baseCents": 330000,
+              "overCents": 9590099,
+              "rate": 0
+            },
+            {
+              "baseCents": 331400,
+              "overCents": 9600099,
+              "rate": 0
+            },
+            {
+              "baseCents": 332800,
+              "overCents": 9610099,
+              "rate": 0
+            },
+            {
+              "baseCents": 334100,
+              "overCents": 9620099,
+              "rate": 0
+            },
+            {
+              "baseCents": 335500,
+              "overCents": 9630099,
+              "rate": 0
+            },
+            {
+              "baseCents": 336900,
+              "overCents": 9640099,
+              "rate": 0
+            },
+            {
+              "baseCents": 338200,
+              "overCents": 9650099,
+              "rate": 0
+            },
+            {
+              "baseCents": 339600,
+              "overCents": 9660099,
+              "rate": 0
+            },
+            {
+              "baseCents": 341000,
+              "overCents": 9670099,
+              "rate": 0
+            },
+            {
+              "baseCents": 342400,
+              "overCents": 9680099,
+              "rate": 0
+            },
+            {
+              "baseCents": 343700,
+              "overCents": 9690099,
+              "rate": 0
+            },
+            {
+              "baseCents": 345100,
+              "overCents": 9700099,
+              "rate": 0
+            },
+            {
+              "baseCents": 346500,
+              "overCents": 9710099,
+              "rate": 0
+            },
+            {
+              "baseCents": 347800,
+              "overCents": 9720099,
+              "rate": 0
+            },
+            {
+              "baseCents": 349200,
+              "overCents": 9730099,
+              "rate": 0
+            },
+            {
+              "baseCents": 350600,
+              "overCents": 9740099,
+              "rate": 0
+            },
+            {
+              "baseCents": 351900,
+              "overCents": 9750099,
+              "rate": 0
+            },
+            {
+              "baseCents": 353300,
+              "overCents": 9760099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 361800,
+              "overCents": 9999999,
+              "rate": 0.037
             }
           ],
           "mfj": [
             {
               "overCents": 0,
+              "rate": 0
+            },
+            {
+              "baseCents": 0,
+              "overCents": 559999,
               "rate": 0.02
             },
             {
-              "overCents": 460000,
-              "rate": 0.039
+              "baseCents": 11100,
+              "overCents": 1119999,
+              "rate": 0.03
+            },
+            {
+              "baseCents": 25500,
+              "overCents": 1599999,
+              "rate": 0.034
+            },
+            {
+              "baseCents": 60800,
+              "overCents": 2639999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 74100,
+              "overCents": 2999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 111100,
+              "overCents": 3999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 148100,
+              "overCents": 4999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 185100,
+              "overCents": 5999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 222100,
+              "overCents": 6999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 259100,
+              "overCents": 8000099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 313600,
+              "overCents": 9470099,
+              "rate": 0
+            },
+            {
+              "baseCents": 315000,
+              "overCents": 9480099,
+              "rate": 0
+            },
+            {
+              "baseCents": 316300,
+              "overCents": 9490099,
+              "rate": 0
+            },
+            {
+              "baseCents": 317700,
+              "overCents": 9500099,
+              "rate": 0
+            },
+            {
+              "baseCents": 319100,
+              "overCents": 9510099,
+              "rate": 0
+            },
+            {
+              "baseCents": 320400,
+              "overCents": 9520099,
+              "rate": 0
+            },
+            {
+              "baseCents": 321800,
+              "overCents": 9530099,
+              "rate": 0
+            },
+            {
+              "baseCents": 323200,
+              "overCents": 9540099,
+              "rate": 0
+            },
+            {
+              "baseCents": 324500,
+              "overCents": 9550099,
+              "rate": 0
+            },
+            {
+              "baseCents": 325900,
+              "overCents": 9560099,
+              "rate": 0
+            },
+            {
+              "baseCents": 327300,
+              "overCents": 9570099,
+              "rate": 0
+            },
+            {
+              "baseCents": 328700,
+              "overCents": 9580099,
+              "rate": 0
+            },
+            {
+              "baseCents": 330000,
+              "overCents": 9590099,
+              "rate": 0
+            },
+            {
+              "baseCents": 331400,
+              "overCents": 9600099,
+              "rate": 0
+            },
+            {
+              "baseCents": 332800,
+              "overCents": 9610099,
+              "rate": 0
+            },
+            {
+              "baseCents": 334100,
+              "overCents": 9620099,
+              "rate": 0
+            },
+            {
+              "baseCents": 335500,
+              "overCents": 9630099,
+              "rate": 0
+            },
+            {
+              "baseCents": 336900,
+              "overCents": 9640099,
+              "rate": 0
+            },
+            {
+              "baseCents": 338200,
+              "overCents": 9650099,
+              "rate": 0
+            },
+            {
+              "baseCents": 339600,
+              "overCents": 9660099,
+              "rate": 0
+            },
+            {
+              "baseCents": 341000,
+              "overCents": 9670099,
+              "rate": 0
+            },
+            {
+              "baseCents": 342400,
+              "overCents": 9680099,
+              "rate": 0
+            },
+            {
+              "baseCents": 343700,
+              "overCents": 9690099,
+              "rate": 0
+            },
+            {
+              "baseCents": 345100,
+              "overCents": 9700099,
+              "rate": 0
+            },
+            {
+              "baseCents": 346500,
+              "overCents": 9710099,
+              "rate": 0
+            },
+            {
+              "baseCents": 347800,
+              "overCents": 9720099,
+              "rate": 0
+            },
+            {
+              "baseCents": 349200,
+              "overCents": 9730099,
+              "rate": 0
+            },
+            {
+              "baseCents": 350600,
+              "overCents": 9740099,
+              "rate": 0
+            },
+            {
+              "baseCents": 351900,
+              "overCents": 9750099,
+              "rate": 0
+            },
+            {
+              "baseCents": 353300,
+              "overCents": 9760099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 361800,
+              "overCents": 9999999,
+              "rate": 0.037
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0
+            },
+            {
+              "baseCents": 0,
+              "overCents": 559999,
+              "rate": 0.02
+            },
+            {
+              "baseCents": 11100,
+              "overCents": 1119999,
+              "rate": 0.03
+            },
+            {
+              "baseCents": 25500,
+              "overCents": 1599999,
+              "rate": 0.034
+            },
+            {
+              "baseCents": 60800,
+              "overCents": 2639999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 74100,
+              "overCents": 2999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 111100,
+              "overCents": 3999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 148100,
+              "overCents": 4999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 185100,
+              "overCents": 5999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 222100,
+              "overCents": 6999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 259100,
+              "overCents": 8000099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 313600,
+              "overCents": 9470099,
+              "rate": 0
+            },
+            {
+              "baseCents": 315000,
+              "overCents": 9480099,
+              "rate": 0
+            },
+            {
+              "baseCents": 316300,
+              "overCents": 9490099,
+              "rate": 0
+            },
+            {
+              "baseCents": 317700,
+              "overCents": 9500099,
+              "rate": 0
+            },
+            {
+              "baseCents": 319100,
+              "overCents": 9510099,
+              "rate": 0
+            },
+            {
+              "baseCents": 320400,
+              "overCents": 9520099,
+              "rate": 0
+            },
+            {
+              "baseCents": 321800,
+              "overCents": 9530099,
+              "rate": 0
+            },
+            {
+              "baseCents": 323200,
+              "overCents": 9540099,
+              "rate": 0
+            },
+            {
+              "baseCents": 324500,
+              "overCents": 9550099,
+              "rate": 0
+            },
+            {
+              "baseCents": 325900,
+              "overCents": 9560099,
+              "rate": 0
+            },
+            {
+              "baseCents": 327300,
+              "overCents": 9570099,
+              "rate": 0
+            },
+            {
+              "baseCents": 328700,
+              "overCents": 9580099,
+              "rate": 0
+            },
+            {
+              "baseCents": 330000,
+              "overCents": 9590099,
+              "rate": 0
+            },
+            {
+              "baseCents": 331400,
+              "overCents": 9600099,
+              "rate": 0
+            },
+            {
+              "baseCents": 332800,
+              "overCents": 9610099,
+              "rate": 0
+            },
+            {
+              "baseCents": 334100,
+              "overCents": 9620099,
+              "rate": 0
+            },
+            {
+              "baseCents": 335500,
+              "overCents": 9630099,
+              "rate": 0
+            },
+            {
+              "baseCents": 336900,
+              "overCents": 9640099,
+              "rate": 0
+            },
+            {
+              "baseCents": 338200,
+              "overCents": 9650099,
+              "rate": 0
+            },
+            {
+              "baseCents": 339600,
+              "overCents": 9660099,
+              "rate": 0
+            },
+            {
+              "baseCents": 341000,
+              "overCents": 9670099,
+              "rate": 0
+            },
+            {
+              "baseCents": 342400,
+              "overCents": 9680099,
+              "rate": 0
+            },
+            {
+              "baseCents": 343700,
+              "overCents": 9690099,
+              "rate": 0
+            },
+            {
+              "baseCents": 345100,
+              "overCents": 9700099,
+              "rate": 0
+            },
+            {
+              "baseCents": 346500,
+              "overCents": 9710099,
+              "rate": 0
+            },
+            {
+              "baseCents": 347800,
+              "overCents": 9720099,
+              "rate": 0
+            },
+            {
+              "baseCents": 349200,
+              "overCents": 9730099,
+              "rate": 0
+            },
+            {
+              "baseCents": 350600,
+              "overCents": 9740099,
+              "rate": 0
+            },
+            {
+              "baseCents": 351900,
+              "overCents": 9750099,
+              "rate": 0
+            },
+            {
+              "baseCents": 353300,
+              "overCents": 9760099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 361800,
+              "overCents": 9999999,
+              "rate": 0.037
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0
+            },
+            {
+              "baseCents": 0,
+              "overCents": 559999,
+              "rate": 0.02
+            },
+            {
+              "baseCents": 11100,
+              "overCents": 1119999,
+              "rate": 0.03
+            },
+            {
+              "baseCents": 25500,
+              "overCents": 1599999,
+              "rate": 0.034
+            },
+            {
+              "baseCents": 60800,
+              "overCents": 2639999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 74100,
+              "overCents": 2999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 111100,
+              "overCents": 3999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 148100,
+              "overCents": 4999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 185100,
+              "overCents": 5999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 222100,
+              "overCents": 6999999,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 259100,
+              "overCents": 8000099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 313600,
+              "overCents": 9470099,
+              "rate": 0
+            },
+            {
+              "baseCents": 315000,
+              "overCents": 9480099,
+              "rate": 0
+            },
+            {
+              "baseCents": 316300,
+              "overCents": 9490099,
+              "rate": 0
+            },
+            {
+              "baseCents": 317700,
+              "overCents": 9500099,
+              "rate": 0
+            },
+            {
+              "baseCents": 319100,
+              "overCents": 9510099,
+              "rate": 0
+            },
+            {
+              "baseCents": 320400,
+              "overCents": 9520099,
+              "rate": 0
+            },
+            {
+              "baseCents": 321800,
+              "overCents": 9530099,
+              "rate": 0
+            },
+            {
+              "baseCents": 323200,
+              "overCents": 9540099,
+              "rate": 0
+            },
+            {
+              "baseCents": 324500,
+              "overCents": 9550099,
+              "rate": 0
+            },
+            {
+              "baseCents": 325900,
+              "overCents": 9560099,
+              "rate": 0
+            },
+            {
+              "baseCents": 327300,
+              "overCents": 9570099,
+              "rate": 0
+            },
+            {
+              "baseCents": 328700,
+              "overCents": 9580099,
+              "rate": 0
+            },
+            {
+              "baseCents": 330000,
+              "overCents": 9590099,
+              "rate": 0
+            },
+            {
+              "baseCents": 331400,
+              "overCents": 9600099,
+              "rate": 0
+            },
+            {
+              "baseCents": 332800,
+              "overCents": 9610099,
+              "rate": 0
+            },
+            {
+              "baseCents": 334100,
+              "overCents": 9620099,
+              "rate": 0
+            },
+            {
+              "baseCents": 335500,
+              "overCents": 9630099,
+              "rate": 0
+            },
+            {
+              "baseCents": 336900,
+              "overCents": 9640099,
+              "rate": 0
+            },
+            {
+              "baseCents": 338200,
+              "overCents": 9650099,
+              "rate": 0
+            },
+            {
+              "baseCents": 339600,
+              "overCents": 9660099,
+              "rate": 0
+            },
+            {
+              "baseCents": 341000,
+              "overCents": 9670099,
+              "rate": 0
+            },
+            {
+              "baseCents": 342400,
+              "overCents": 9680099,
+              "rate": 0
+            },
+            {
+              "baseCents": 343700,
+              "overCents": 9690099,
+              "rate": 0
+            },
+            {
+              "baseCents": 345100,
+              "overCents": 9700099,
+              "rate": 0
+            },
+            {
+              "baseCents": 346500,
+              "overCents": 9710099,
+              "rate": 0
+            },
+            {
+              "baseCents": 347800,
+              "overCents": 9720099,
+              "rate": 0
+            },
+            {
+              "baseCents": 349200,
+              "overCents": 9730099,
+              "rate": 0
+            },
+            {
+              "baseCents": 350600,
+              "overCents": 9740099,
+              "rate": 0
+            },
+            {
+              "baseCents": 351900,
+              "overCents": 9750099,
+              "rate": 0
+            },
+            {
+              "baseCents": 353300,
+              "overCents": 9760099,
+              "rate": 0.037
+            },
+            {
+              "baseCents": 361800,
+              "overCents": 9999999,
+              "rate": 0.037
             }
           ]
         },
         "standardDeductionCents": {
           "single": 247000,
-          "mfj": 494000
-        }
+          "mfj": 494000,
+          "hoh": 247000,
+          "mfs": 247000
+        },
+        "simplifiedNote": "Arkansas credits and separate calculations for spouses aren't included."
       },
       "CA": {
         "name": "California",
@@ -335,35 +1232,35 @@
               "rate": 0.01
             },
             {
-              "overCents": 1107900,
+              "overCents": 1145600,
               "rate": 0.02
             },
             {
-              "overCents": 2626400,
+              "overCents": 2715700,
               "rate": 0.04
             },
             {
-              "overCents": 4145200,
+              "overCents": 4286100,
               "rate": 0.06
             },
             {
-              "overCents": 5754200,
+              "overCents": 5949800,
               "rate": 0.08
             },
             {
-              "overCents": 7272400,
+              "overCents": 7519700,
               "rate": 0.093
             },
             {
-              "overCents": 37147900,
+              "overCents": 38410900,
               "rate": 0.103
             },
             {
-              "overCents": 44577100,
+              "overCents": 46092700,
               "rate": 0.113
             },
             {
-              "overCents": 74295300,
+              "overCents": 76821300,
               "rate": 0.123
             },
             {
@@ -377,31 +1274,31 @@
               "rate": 0.01
             },
             {
-              "overCents": 2215800,
+              "overCents": 2291200,
               "rate": 0.02
             },
             {
-              "overCents": 5252800,
+              "overCents": 5431400,
               "rate": 0.04
             },
             {
-              "overCents": 8290400,
+              "overCents": 8572200,
               "rate": 0.06
             },
             {
-              "overCents": 11508400,
+              "overCents": 11899600,
               "rate": 0.08
             },
             {
-              "overCents": 14544800,
+              "overCents": 15039400,
               "rate": 0.093
             },
             {
-              "overCents": 74295800,
+              "overCents": 76821800,
               "rate": 0.103
             },
             {
-              "overCents": 89154200,
+              "overCents": 92185400,
               "rate": 0.113
             },
             {
@@ -409,15 +1306,59 @@
               "rate": 0.123
             },
             {
-              "overCents": 148590600,
+              "overCents": 153642600,
+              "rate": 0.133
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.01
+            },
+            {
+              "overCents": 2292700,
+              "rate": 0.02
+            },
+            {
+              "overCents": 5431600,
+              "rate": 0.04
+            },
+            {
+              "overCents": 7001800,
+              "rate": 0.06
+            },
+            {
+              "overCents": 8665400,
+              "rate": 0.08
+            },
+            {
+              "overCents": 10235600,
+              "rate": 0.093
+            },
+            {
+              "overCents": 52238500,
+              "rate": 0.103
+            },
+            {
+              "overCents": 62686400,
+              "rate": 0.113
+            },
+            {
+              "overCents": 100000000,
+              "rate": 0.123
+            },
+            {
+              "overCents": 104477100,
               "rate": 0.133
             }
           ]
         },
         "standardDeductionCents": {
-          "single": 554000,
-          "mfj": 1108000
-        }
+          "single": 590000,
+          "mfj": 1180000,
+          "hoh": 1180000
+        },
+        "simplifiedNote": "California personal and dependent exemption credits aren't included."
       },
       "CO": {
         "name": "Colorado",
@@ -439,7 +1380,8 @@
         "standardDeductionCents": {
           "single": 1610000,
           "mfj": 3220000
-        }
+        },
+        "simplifiedNote": "Federal business deductions and Colorado income adjustments aren't included."
       },
       "CT": {
         "name": "Connecticut",
@@ -504,12 +1446,68 @@
               "overCents": 100000000,
               "rate": 0.0699
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.02
+            },
+            {
+              "overCents": 1600000,
+              "rate": 0.045
+            },
+            {
+              "overCents": 8000000,
+              "rate": 0.055
+            },
+            {
+              "overCents": 16000000,
+              "rate": 0.06
+            },
+            {
+              "overCents": 32000000,
+              "rate": 0.065
+            },
+            {
+              "overCents": 40000000,
+              "rate": 0.069
+            },
+            {
+              "overCents": 80000000,
+              "rate": 0.0699
+            }
           ]
         },
         "personalExemptionCents": {
           "single": 1500000,
-          "mfj": 2400000
-        }
+          "mfj": 2400000,
+          "hoh": 1900000,
+          "mfs": 1200000
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "personalExemption"
+          ],
+          "endCents": {
+            "hoh": 5700000,
+            "mfj": 7200000,
+            "mfs": 3600000,
+            "single": 4500000
+          },
+          "startCents": {
+            "hoh": 3800000,
+            "mfj": 4800000,
+            "mfs": 2400000,
+            "single": 3000000
+          },
+          "stepCents": {
+            "hoh": 100000,
+            "mfj": 100000,
+            "mfs": 100000,
+            "single": 100000
+          }
+        },
+        "simplifiedNote": "Connecticut's 2% add-back, tax recapture and personal tax credits aren't included."
       },
       "DE": {
         "name": "Delaware",
@@ -571,7 +1569,8 @@
         "standardDeductionCents": {
           "single": 325000,
           "mfj": 650000
-        }
+        },
+        "simplifiedNote": "Delaware personal credits and Wilmington wage or net profits tax aren't included."
       },
       "FL": {
         "name": "Florida",
@@ -585,19 +1584,19 @@
           "single": [
             {
               "overCents": 0,
-              "rate": 0.0519
+              "rate": 0.0499
             }
           ],
           "mfj": [
             {
               "overCents": 0,
-              "rate": 0.0519
+              "rate": 0.0499
             }
           ]
         },
         "standardDeductionCents": {
-          "single": 1200000,
-          "mfj": 2400000
+          "single": 1500000,
+          "mfj": 3000000
         }
       },
       "HI": {
@@ -703,11 +1702,62 @@
               "overCents": 65000000,
               "rate": 0.11
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.014
+            },
+            {
+              "overCents": 1440000,
+              "rate": 0.032
+            },
+            {
+              "overCents": 2160000,
+              "rate": 0.055
+            },
+            {
+              "overCents": 2880000,
+              "rate": 0.064
+            },
+            {
+              "overCents": 3600000,
+              "rate": 0.068
+            },
+            {
+              "overCents": 5400000,
+              "rate": 0.072
+            },
+            {
+              "overCents": 7200000,
+              "rate": 0.076
+            },
+            {
+              "overCents": 18750000,
+              "rate": 0.079
+            },
+            {
+              "overCents": 26250000,
+              "rate": 0.0825
+            },
+            {
+              "overCents": 33750000,
+              "rate": 0.09
+            },
+            {
+              "overCents": 41250000,
+              "rate": 0.1
+            },
+            {
+              "overCents": 48750000,
+              "rate": 0.11
+            }
           ]
         },
         "standardDeductionCents": {
-          "single": 440000,
-          "mfj": 880000
+          "single": 800000,
+          "mfj": 1600000,
+          "hoh": 1200000
         },
         "personalExemptionCents": {
           "single": 114400,
@@ -734,7 +1784,8 @@
         "standardDeductionCents": {
           "single": 1610000,
           "mfj": 3220000
-        }
+        },
+        "simplifiedNote": "Idaho income adjustments and applicable federal business deductions aren't included."
       },
       "IL": {
         "name": "Illinois",
@@ -778,7 +1829,8 @@
         "personalExemptionCents": {
           "single": 100000,
           "mfj": 200000
-        }
+        },
+        "simplifiedNote": "Indiana county income taxes aren't included."
       },
       "IA": {
         "name": "Iowa",
@@ -800,7 +1852,8 @@
         "standardDeductionCents": {
           "single": 1610000,
           "mfj": 3220000
-        }
+        },
+        "simplifiedNote": "Federal qualified business income deductions and Iowa adjustments aren't included."
       },
       "KS": {
         "name": "Kansas",
@@ -856,7 +1909,8 @@
         "standardDeductionCents": {
           "single": 336000,
           "mfj": 336000
-        }
+        },
+        "simplifiedNote": "Kentucky city and county occupational taxes aren't included."
       },
       "LA": {
         "name": "Louisiana",
@@ -890,12 +1944,16 @@
               "rate": 0.058
             },
             {
-              "overCents": 2739900,
+              "overCents": 2740000,
               "rate": 0.0675
             },
             {
-              "overCents": 6484900,
+              "overCents": 6485000,
               "rate": 0.0715
+            },
+            {
+              "overCents": 100000000,
+              "rate": 0.0915
             }
           ],
           "mfj": [
@@ -904,23 +1962,82 @@
               "rate": 0.058
             },
             {
-              "overCents": 5484900,
+              "overCents": 5485000,
               "rate": 0.0675
             },
             {
-              "overCents": 12974900,
+              "overCents": 12975000,
               "rate": 0.0715
+            },
+            {
+              "overCents": 150000000,
+              "rate": 0.0915
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.058
+            },
+            {
+              "overCents": 4110000,
+              "rate": 0.0675
+            },
+            {
+              "overCents": 9730000,
+              "rate": 0.0715
+            },
+            {
+              "overCents": 150000000,
+              "rate": 0.0915
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0.058
+            },
+            {
+              "overCents": 2740000,
+              "rate": 0.0675
+            },
+            {
+              "overCents": 6485000,
+              "rate": 0.0715
+            },
+            {
+              "overCents": 75000000,
+              "rate": 0.0915
             }
           ]
         },
         "standardDeductionCents": {
-          "single": 835000,
-          "mfj": 1670000
+          "single": 1570000,
+          "mfj": 3140000,
+          "hoh": 2355000
         },
         "personalExemptionCents": {
           "single": 530000,
           "mfj": 1060000
-        }
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "standardDeduction"
+          ],
+          "endCents": {
+            "hoh": 26590000,
+            "mfj": 35455000,
+            "mfs": 17725000,
+            "single": 17725000
+          },
+          "startCents": {
+            "hoh": 15340000,
+            "mfj": 20455000,
+            "mfs": 10225000,
+            "single": 10225000
+          }
+        },
+        "simplifiedNote": "Maine income adjustments, personal exemption phaseout and credits aren't included."
       },
       "MD": {
         "name": "Maryland",
@@ -1009,16 +2126,83 @@
               "overCents": 120000000,
               "rate": 0.065
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.02
+            },
+            {
+              "overCents": 100000,
+              "rate": 0.03
+            },
+            {
+              "overCents": 200000,
+              "rate": 0.04
+            },
+            {
+              "overCents": 300000,
+              "rate": 0.0475
+            },
+            {
+              "overCents": 15000000,
+              "rate": 0.05
+            },
+            {
+              "overCents": 17500000,
+              "rate": 0.0525
+            },
+            {
+              "overCents": 22500000,
+              "rate": 0.055
+            },
+            {
+              "overCents": 30000000,
+              "rate": 0.0575
+            },
+            {
+              "overCents": 60000000,
+              "rate": 0.0625
+            },
+            {
+              "overCents": 120000000,
+              "rate": 0.065
+            }
           ]
         },
         "standardDeductionCents": {
           "single": 335000,
-          "mfj": 670000
+          "mfj": 670000,
+          "hoh": 670000
         },
         "personalExemptionCents": {
           "single": 320000,
           "mfj": 640000
-        }
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "personalExemption"
+          ],
+          "endCents": {
+            "hoh": 21000000,
+            "mfj": 21000000,
+            "mfs": 16000000,
+            "single": 16000000
+          },
+          "startCents": {
+            "hoh": 15000000,
+            "mfj": 15000000,
+            "mfs": 10000000,
+            "single": 10000000
+          },
+          "stepCents": {
+            "hoh": 2500000,
+            "mfj": 2500000,
+            "mfs": 2500000,
+            "single": 2500000
+          }
+        },
+        "simplifiedNote": "Maryland uses estimated allowances. County and Baltimore City taxes aren't included."
       },
       "MA": {
         "name": "Massachusetts",
@@ -1030,7 +2214,7 @@
               "rate": 0.05
             },
             {
-              "overCents": 108315000,
+              "overCents": 110775000,
               "rate": 0.09
             }
           ],
@@ -1040,14 +2224,15 @@
               "rate": 0.05
             },
             {
-              "overCents": 108315000,
+              "overCents": 110775000,
               "rate": 0.09
             }
           ]
         },
         "personalExemptionCents": {
           "single": 440000,
-          "mfj": 880000
+          "mfj": 880000,
+          "hoh": 680000
         }
       },
       "MI": {
@@ -1070,7 +2255,8 @@
         "personalExemptionCents": {
           "single": 590000,
           "mfj": 1180000
-        }
+        },
+        "simplifiedNote": "Michigan city income taxes aren't included."
       },
       "MN": {
         "name": "Minnesota",
@@ -1111,12 +2297,50 @@
               "overCents": 33793000,
               "rate": 0.0985
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.0535
+            },
+            {
+              "overCents": 4101000,
+              "rate": 0.068
+            },
+            {
+              "overCents": 16480000,
+              "rate": 0.0785
+            },
+            {
+              "overCents": 27006000,
+              "rate": 0.0985
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0.0535
+            },
+            {
+              "overCents": 2435000,
+              "rate": 0.068
+            },
+            {
+              "overCents": 9674000,
+              "rate": 0.0785
+            },
+            {
+              "overCents": 16896500,
+              "rate": 0.0985
+            }
           ]
         },
         "standardDeductionCents": {
           "single": 1530000,
-          "mfj": 3060000
-        }
+          "mfj": 3060000,
+          "hoh": 2300000
+        },
+        "simplifiedNote": "Minnesota's high-income limits on deductions and exemptions aren't included."
       },
       "MS": {
         "name": "Mississippi",
@@ -1142,7 +2366,8 @@
         "personalExemptionCents": {
           "single": 600000,
           "mfj": 1200000
-        }
+        },
+        "simplifiedNote": "Mississippi may apply separate zero-rate brackets to each spouse's income."
       },
       "MO": {
         "name": "Missouri",
@@ -1212,7 +2437,8 @@
         "standardDeductionCents": {
           "single": 1610000,
           "mfj": 3220000
-        }
+        },
+        "simplifiedNote": "Missouri's business income deduction and local earnings taxes aren't included."
       },
       "MT": {
         "name": "Montana",
@@ -1237,11 +2463,22 @@
               "overCents": 9500000,
               "rate": 0.0565
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.047
+            },
+            {
+              "overCents": 7125000,
+              "rate": 0.0565
+            }
           ]
         },
         "standardDeductionCents": {
           "single": 1610000,
-          "mfj": 3220000
+          "mfj": 3220000,
+          "hoh": 2415000
         }
       },
       "NE": {
@@ -1311,7 +2548,7 @@
             },
             {
               "overCents": 4000000,
-              "rate": 0.0553
+              "rate": 0.05525
             },
             {
               "overCents": 7500000,
@@ -1345,7 +2582,41 @@
             },
             {
               "overCents": 8000000,
-              "rate": 0.0553
+              "rate": 0.05525
+            },
+            {
+              "overCents": 15000000,
+              "rate": 0.0637
+            },
+            {
+              "overCents": 50000000,
+              "rate": 0.0897
+            },
+            {
+              "overCents": 100000000,
+              "rate": 0.1075
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.014
+            },
+            {
+              "overCents": 2000000,
+              "rate": 0.0175
+            },
+            {
+              "overCents": 5000000,
+              "rate": 0.0245
+            },
+            {
+              "overCents": 7000000,
+              "rate": 0.035
+            },
+            {
+              "overCents": 8000000,
+              "rate": 0.05525
             },
             {
               "overCents": 15000000,
@@ -1507,12 +2778,52 @@
               "overCents": 2500000000,
               "rate": 0.109
             }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.039
+            },
+            {
+              "overCents": 1280000,
+              "rate": 0.044
+            },
+            {
+              "overCents": 1765000,
+              "rate": 0.0515
+            },
+            {
+              "overCents": 2090000,
+              "rate": 0.054
+            },
+            {
+              "overCents": 10765000,
+              "rate": 0.059
+            },
+            {
+              "overCents": 26930000,
+              "rate": 0.0685
+            },
+            {
+              "overCents": 161645000,
+              "rate": 0.0965
+            },
+            {
+              "overCents": 500000000,
+              "rate": 0.103
+            },
+            {
+              "overCents": 2500000000,
+              "rate": 0.109
+            }
           ]
         },
         "standardDeductionCents": {
           "single": 800000,
-          "mfj": 1605000
-        }
+          "mfj": 1605000,
+          "hoh": 1120000
+        },
+        "simplifiedNote": "New York benefit recapture, local income taxes and commuter taxes aren't included."
       },
       "NC": {
         "name": "North Carolina",
@@ -1542,29 +2853,51 @@
         "brackets": {
           "single": [
             {
-              "overCents": 4847500,
+              "overCents": 4957500,
               "rate": 0.0195
             },
             {
-              "overCents": 24482500,
+              "overCents": 25040000,
               "rate": 0.025
             }
           ],
           "mfj": [
             {
-              "overCents": 8097500,
+              "overCents": 8280000,
               "rate": 0.0195
             },
             {
-              "overCents": 29807500,
+              "overCents": 30485000,
+              "rate": 0.025
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 6640000,
+              "rate": 0.0195
+            },
+            {
+              "overCents": 27760000,
+              "rate": 0.025
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 4140000,
+              "rate": 0.0195
+            },
+            {
+              "overCents": 15242500,
               "rate": 0.025
             }
           ]
         },
         "standardDeductionCents": {
           "single": 1610000,
-          "mfj": 3220000
-        }
+          "mfj": 3220000,
+          "hoh": 2415000
+        },
+        "simplifiedNote": "Federal qualified business income deductions and North Dakota adjustments aren't included."
       },
       "OH": {
         "name": "Ohio",
@@ -1572,21 +2905,26 @@
         "brackets": {
           "single": [
             {
+              "baseCents": 33200,
               "overCents": 2605000,
               "rate": 0.0275
             }
           ],
           "mfj": [
             {
+              "baseCents": 33200,
               "overCents": 2605000,
               "rate": 0.0275
             }
           ]
         },
         "personalExemptionCents": {
-          "single": 240000,
-          "mfj": 480000
-        }
+          "single": 215000,
+          "mfj": 430000,
+          "hoh": 215000,
+          "mfs": 215000
+        },
+        "simplifiedNote": "Ohio business deductions, exemption tiers, credits and local taxes aren't included."
       },
       "OK": {
         "name": "Oklahoma",
@@ -1674,7 +3012,8 @@
         "standardDeductionCents": {
           "single": 291000,
           "mfj": 582000
-        }
+        },
+        "simplifiedNote": "Oregon's federal tax subtraction and exemption credits aren't included."
       },
       "PA": {
         "name": "Pennsylvania",
@@ -1692,7 +3031,8 @@
               "rate": 0.0307
             }
           ]
-        }
+        },
+        "simplifiedNote": "Pennsylvania local earned income and net profits taxes aren't included."
       },
       "RI": {
         "name": "Rhode Island",
@@ -1729,11 +3069,37 @@
         },
         "standardDeductionCents": {
           "single": 1120000,
-          "mfj": 2240000
+          "mfj": 2240000,
+          "hoh": 1680000,
+          "mfs": 1120000
         },
         "personalExemptionCents": {
           "single": 525000,
           "mfj": 1050000
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "standardDeduction",
+            "personalExemption"
+          ],
+          "endCents": {
+            "hoh": 29825000,
+            "mfj": 29825000,
+            "mfs": 29825000,
+            "single": 29825000
+          },
+          "startCents": {
+            "hoh": 26100000,
+            "mfj": 26100000,
+            "mfs": 26100000,
+            "single": 26100000
+          },
+          "stepCents": {
+            "hoh": 745000,
+            "mfj": 745000,
+            "mfs": 745000,
+            "single": 745000
+          }
         }
       },
       "SC": {
@@ -1743,36 +3109,47 @@
           "single": [
             {
               "overCents": 0,
-              "rate": 0.0
+              "rate": 0.0199
             },
             {
-              "overCents": 364000,
-              "rate": 0.03
-            },
-            {
-              "overCents": 1823000,
-              "rate": 0.06
+              "overCents": 3000000,
+              "rate": 0.0521
             }
           ],
           "mfj": [
             {
               "overCents": 0,
-              "rate": 0.0
+              "rate": 0.0199
             },
             {
-              "overCents": 364000,
-              "rate": 0.03
-            },
-            {
-              "overCents": 1823000,
-              "rate": 0.06
+              "overCents": 3000000,
+              "rate": 0.0521
             }
           ]
         },
         "standardDeductionCents": {
-          "single": 835000,
-          "mfj": 1670000
-        }
+          "single": 1500000,
+          "mfj": 3000000,
+          "hoh": 2250000
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "standardDeduction"
+          ],
+          "endCents": {
+            "hoh": 14250000,
+            "mfj": 19000000,
+            "mfs": 9500000,
+            "single": 9500000
+          },
+          "startCents": {
+            "hoh": 6000000,
+            "mfj": 8000000,
+            "mfs": 4000000,
+            "single": 4000000
+          }
+        },
+        "simplifiedNote": "South Carolina credits and additional deductions for eligible filers aren't included."
       },
       "SD": {
         "name": "South Dakota",
@@ -1796,16 +3173,17 @@
           "single": [
             {
               "overCents": 0,
-              "rate": 0.045
+              "rate": 0.0445
             }
           ],
           "mfj": [
             {
               "overCents": 0,
-              "rate": 0.045
+              "rate": 0.0445
             }
           ]
-        }
+        },
+        "simplifiedNote": "Utah's income-based taxpayer tax credit isn't included."
       },
       "VT": {
         "name": "Vermont",
@@ -1817,15 +3195,15 @@
               "rate": 0.0335
             },
             {
-              "overCents": 4940000,
+              "overCents": 5075000,
               "rate": 0.066
             },
             {
-              "overCents": 11970000,
+              "overCents": 12285000,
               "rate": 0.076
             },
             {
-              "overCents": 24970000,
+              "overCents": 25630000,
               "rate": 0.0875
             }
           ],
@@ -1835,26 +3213,63 @@
               "rate": 0.0335
             },
             {
-              "overCents": 8250000,
+              "overCents": 8470000,
               "rate": 0.066
             },
             {
-              "overCents": 19945000,
+              "overCents": 20475000,
               "rate": 0.076
             },
             {
-              "overCents": 30400000,
+              "overCents": 31205000,
+              "rate": 0.0875
+            }
+          ],
+          "hoh": [
+            {
+              "overCents": 0,
+              "rate": 0.0335
+            },
+            {
+              "overCents": 6800000,
+              "rate": 0.066
+            },
+            {
+              "overCents": 17550000,
+              "rate": 0.076
+            },
+            {
+              "overCents": 28415000,
+              "rate": 0.0875
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0.0335
+            },
+            {
+              "overCents": 4235000,
+              "rate": 0.066
+            },
+            {
+              "overCents": 10237500,
+              "rate": 0.076
+            },
+            {
+              "overCents": 15602500,
               "rate": 0.0875
             }
           ]
         },
         "standardDeductionCents": {
-          "single": 765000,
-          "mfj": 1530000
+          "single": 785000,
+          "mfj": 1570000,
+          "hoh": 1180000
         },
         "personalExemptionCents": {
-          "single": 530000,
-          "mfj": 1060000
+          "single": 540000,
+          "mfj": 1080000
         }
       },
       "VA": {
@@ -1919,45 +3334,67 @@
           "single": [
             {
               "overCents": 0,
-              "rate": 0.0222
+              "rate": 0.0211
             },
             {
               "overCents": 1000000,
-              "rate": 0.0296
+              "rate": 0.0281
             },
             {
               "overCents": 2500000,
-              "rate": 0.0333
+              "rate": 0.0316
             },
             {
               "overCents": 4000000,
-              "rate": 0.0444
+              "rate": 0.0422
             },
             {
               "overCents": 6000000,
-              "rate": 0.0482
+              "rate": 0.0458
             }
           ],
           "mfj": [
             {
               "overCents": 0,
-              "rate": 0.0222
+              "rate": 0.0211
             },
             {
               "overCents": 1000000,
-              "rate": 0.0296
+              "rate": 0.0281
             },
             {
               "overCents": 2500000,
-              "rate": 0.0333
+              "rate": 0.0316
             },
             {
               "overCents": 4000000,
-              "rate": 0.0444
+              "rate": 0.0422
             },
             {
               "overCents": 6000000,
-              "rate": 0.0482
+              "rate": 0.0458
+            }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0.0211
+            },
+            {
+              "overCents": 500000,
+              "rate": 0.0281
+            },
+            {
+              "overCents": 1250000,
+              "rate": 0.0316
+            },
+            {
+              "overCents": 2000000,
+              "rate": 0.0422
+            },
+            {
+              "overCents": 3000000,
+              "rate": 0.0458
             }
           ]
         },
@@ -2005,16 +3442,54 @@
               "overCents": 44363000,
               "rate": 0.0765
             }
+          ],
+          "mfs": [
+            {
+              "overCents": 0,
+              "rate": 0.035
+            },
+            {
+              "overCents": 1008000,
+              "rate": 0.044
+            },
+            {
+              "overCents": 3463000,
+              "rate": 0.053
+            },
+            {
+              "overCents": 22182000,
+              "rate": 0.0765
+            }
           ]
         },
         "standardDeductionCents": {
           "single": 1396000,
-          "mfj": 2584000
+          "mfj": 2584000,
+          "hoh": 1803000,
+          "mfs": 1228000
         },
         "personalExemptionCents": {
           "single": 70000,
           "mfj": 140000
-        }
+        },
+        "allowancePhaseout": {
+          "appliesTo": [
+            "standardDeduction"
+          ],
+          "endCents": {
+            "hoh": 13067500,
+            "mfj": 15969000,
+            "mfs": 7586900,
+            "single": 13645300
+          },
+          "startCents": {
+            "hoh": 213500,
+            "mfj": 2904000,
+            "mfs": 1378000,
+            "single": 2012000
+          }
+        },
+        "simplifiedNote": "Wisconsin's head of household deduction is approximate. Credits aren't included."
       },
       "WY": {
         "name": "Wyoming",
@@ -2087,8 +3562,9 @@
           ]
         },
         "standardDeductionCents": {
-          "single": 1610000,
-          "mfj": 3220000
+          "single": 1500000,
+          "mfj": 3000000,
+          "hoh": 2250000
         }
       }
     }
@@ -2104,11 +3580,26 @@
       "quarterDeadlines (Form 1040-ES 2026; Jun 15, 2026 is a Monday, no weekend shift)",
       "stateTax — 51 jurisdictions from the Tax Foundation 2026 table (9 with no tax on earnings, 15 flat, 27 graduated)",
       "safeHarbor.mfsAGIThresholdCents $75,000 (other filers $150,000), prior-year AGI above threshold uses 110% — 2026 Publication 505, Higher Income Taxpayers; https://www.irs.gov/publications/p505 (rechecked 2026-10-19)",
-      "businessMealsDeductibleRate 0.5 for ordinary qualifying business meals — Publication 463, chapter 2, 50% Limit; IRC §274(n); https://www.irs.gov/publications/p463 (rechecked 2026-10-19)"
+      "businessMealsDeductibleRate 0.5 for ordinary qualifying business meals — Publication 463, chapter 2, 50% Limit; IRC §274(n); https://www.irs.gov/publications/p463 (rechecked 2026-10-19)",
+      "2026 stateTax v6 — AZ, CA, DC, GA, HI, MA, ME, MN, MT, ND, NJ, NY, SC, UT, VT, WV. Xem sources.stateTax.<mã bang> và CHANGELOG.md.",
+      "R06 (2026-12-15) — base tax and income-based allowances reviewed for all 51 jurisdictions. Numerical changes: AL, AR, CT, MD, ME, OH, RI, SC, WI. See sources.stateTax.<postal code> and R06-DATA.md for sources and model limits."
     ],
-    "needsVerify": [],
-    "note": "Earlier general/state verification: 2026-09-02. Federal MFS, meals and section citations rechecked against the listed IRS primary sources 2026-10-19. No numeric tax parameters changed in this metadata update.",
-    "stateTaxNote": "Head of household and married filing separately use the single schedule; no local income taxes, no credits, no state-specific income adjustments."
+    "needsVerify": [
+      "AL — Lower-income deduction tiers and the federal tax deduction remain outside the model.",
+      "AR — Credits and the two-column method need spouse-specific inputs.",
+      "CT — Add-back, recapture and personal tax credits remain outside the model.",
+      "ID — Confirm the 2026 indexed zero-rate bracket when the Tax Commission publishes it.",
+      "MD — Confirm indexed deductions on 2026 Form 502. Personal exemption tiers are approximate.",
+      "ME — Personal exemption phase-out uses separate thresholds. Only the standard deduction phases out here.",
+      "MS — Separate zero-rate brackets need each spouse's income.",
+      "OH — Business income deductions, exemption tiers, credits and local taxes remain outside the model.",
+      "SC — SCIAD is modeled continuously. The worksheet rounds the reduction down to a multiple of $10.",
+      "VT — Compare 2026 IN-114 thresholds with the final filing schedule when available.",
+      "WI — HOH uses one approximate phase-out slope. The state uses two."
+    ],
+    "note": "Lịch sử v5. Earlier general/state verification: 2026-09-02. Federal MFS, meals and section citations rechecked against the listed IRS primary sources 2026-10-19. No numeric tax parameters changed in this metadata update. V6 cập nhật dữ liệu thuế bang 2026 ở các mục liệt kê trong verified. V7 adds the R06 state changes and state-specific notes.",
+    "stateTaxNote": "The estimate applies state brackets to federal AGI after modeled state deductions and exemptions. Some allowances decrease as AGI rises. Missing filing-status amounts or brackets use single. Local taxes, credits and some state adjustments are excluded.",
+    "verifiedAt": "2026-12-15T00:00:00Z"
   },
   "businessMealsDeductibleRate": 0.5
 }

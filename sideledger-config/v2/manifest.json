@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-10-18T00:00:00Z",
+  "updatedAt": "2026-12-15T00:00:00Z",
   "latestYear": 2026,
   "years": {
     "2026": {
       "path": "tax/2026.json",
-      "configVersion": 5
+      "configVersion": 9
     }
   },
   "message": null

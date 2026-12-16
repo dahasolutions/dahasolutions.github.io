@@ -17,6 +17,19 @@ Public tax-year constants for the SideLedger app, served from GitHub Pages at
 a new folder so builds that only understand the old shape keep reading the old one.
 `v1/` was retired 2026-09-02 before any build shipped against it.
 
+## State income tax
+
+- An optional bracket `baseCents` replaces the tax accumulated from lower brackets.
+  Add the bracket rate on taxable cents above its `overCents` floor.
+- An optional `allowancePhaseout` lists the affected deductions in `appliesTo`
+  (`standardDeduction` and/or `personalExemption`). It reduces those allowances
+  from their full amount at `startCents` to zero at `endCents`, using federal AGI.
+  An optional `stepCents` rounds income above the start up to a whole step before
+  calculating the reduction. Each amount includes `single` and `mfj`, with
+  `single` used when `hoh` or `mfs` is omitted.
+- An optional `simplifiedNote` gives users a short EN-US description of rules
+  omitted from that state's estimate (up to 90 characters).
+
 ## Ops
 - Annual update (December): copy the latest year file → new year, update numbers
   + `sources`, bump `manifest.json` (`latestYear`, `years`, `configVersion`)

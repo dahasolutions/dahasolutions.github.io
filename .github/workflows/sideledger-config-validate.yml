@@ -51,12 +51,24 @@ jobs:
             console.log("Manifest OK");
           '
 
-      - name: Logic checks (brackets ascending, deadlines ordered, rates sane, mileage dated, QBI divisible)
+      - name: Validate federal and state tax logic
         run: |
           node -e '
             const fs = require("fs");
             for (const f of fs.readdirSync("v2/tax")) {
               const cfg = JSON.parse(fs.readFileSync("v2/tax/" + f, "utf8"));
+              if ("estimatedTaxThresholdCents" in cfg &&
+                  (!Number.isSafeInteger(cfg.estimatedTaxThresholdCents) || cfg.estimatedTaxThresholdCents <= 0))
+                throw new Error(`${f}: estimatedTaxThresholdCents must be positive integer cents`);
+              if (cfg.schedule1A) {
+                const s = cfg.schedule1A;
+                if (cfg.year < s.firstYear || cfg.year > s.lastYear || s.workerPhaseoutReductionCents > s.workerPhaseoutStepCents)
+                  throw new Error(`${f}: invalid Schedule 1-A year or worker phase-out`);
+                for (const table of [s.overtimeCapCents, s.workerPhaseoutThresholdCents, s.seniorPhaseoutThresholdCents]) {
+                  if (table.mfs !== 0 || ["single", "mfj", "hoh"].some(status => table[status] <= 0))
+                    throw new Error(`${f}: invalid Schedule 1-A filing status amounts`);
+                }
+              }
               // 1) Brackets: upToCents strictly ascending, last is null, rates ascending
               for (const [status, br] of Object.entries(cfg.brackets)) {
                 let prevUp = -1, prevRate = -1;
@@ -110,6 +122,23 @@ jobs:
               if (cfg.qbi.rate <= 0) throw new Error(`${f}: qbi.rate must be > 0`);
               if (cfg.qbi.minimumDeductionCents > 0 && cfg.qbi.minimumQualifyingBaseCents <= 0)
                 throw new Error(`${f}: a QBI floor needs a qualifying base`);
+              // 6) State brackets use strictly ascending floors. Rates can repeat or drop.
+              for (const [code, state] of Object.entries(cfg.stateTax?.states ?? {})) {
+                for (const [status, brackets] of Object.entries(state.brackets ?? {})) {
+                  for (let i = 1; i < brackets.length; i++) {
+                    if (brackets[i].overCents <= brackets[i - 1].overCents)
+                      throw new Error(`${f} ${code} ${status}: overCents not ascending at ${i}`);
+                  }
+                }
+                const phaseout = state.allowancePhaseout;
+                if (!phaseout) continue;
+                for (const status of ["single", "mfj", "hoh", "mfs"]) {
+                  const start = phaseout.startCents[status] ?? phaseout.startCents.single;
+                  const end = phaseout.endCents[status] ?? phaseout.endCents.single;
+                  if (end <= start)
+                    throw new Error(`${f} ${code} ${status}: phase-out end must exceed start`);
+                }
+              }
               console.log(f + " logic OK");
             }
           '
